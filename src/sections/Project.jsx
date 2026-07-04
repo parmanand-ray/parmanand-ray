@@ -3,6 +3,24 @@ import { FaGithub } from "react-icons/fa";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
 const projects = [
   {
+  title: "Talko - Real-Time Chat Application",
+  description:
+    "A full-stack real-time chat application with user authentication, live online presence, image sharing, unread/read message states, and real-time read receipts using Socket.io.",
+  image: "/projects/talko.png",
+  tags: [
+    "React",
+    "Redux Toolkit",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Socket.io",
+    "Cloudinary",
+  ],
+  link: "https://talko-4x7q.onrender.com/",
+  github: "https://github.com/parmanand-ray/chat-app",
+},
+  {
     title: "ProResume AI - ATS Resume Builder",
     description:
       "A full-stack AI-powered resume builder that helps users create ATS-friendly resumes with AI-generated summaries and job descriptions.",
