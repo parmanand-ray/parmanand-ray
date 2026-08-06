@@ -131,7 +131,7 @@ const Hero = () => {
               <AnimatedBorderButton
                 onClick={() => {
                   window.open(
-                    "https://docs.google.com/document/d/1IO9fxLPjHkrqekO6Bz5t1Nio4RYJkjPRQhQ398tr9GE/export?format=pdf",
+                    "https://docs.google.com/document/d/1WoNEWFy0KDuUedr89yH7qnsbEKSF4epr/edit?usp=sharing&ouid=100200414307679256199&rtpof=true&sd=true",
                     "_blank",
                   );
                 }}
