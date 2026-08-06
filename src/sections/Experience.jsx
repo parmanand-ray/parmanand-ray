@@ -4,7 +4,7 @@ const experiences = [
     role: "Web Developer",
     company: "Lead Sure Media Pvt. Ltd.",
     description:
-      "Developing dynamic web applications using PHP, MySQL, JavaScript, and AJAX. Working on backend logic, database queries, frontend integration, and SEO-friendly website optimization.",
+      "Developed SEO-optimized web applications using PHP, MySQL, JavaScript, and AJAX across multiple client-facing production websites. Engineered backend logic and optimized database queries to improve application performance, reliability, and scalability. Integrated frontend and backend components end-to-end, translating business requirements into functional, production-ready features. Improved organic search visibility by restructuring page hierarchy, metadata, and content architecture for SEO performance.",
     technologies: ["PHP", "MySQL", "JavaScript", "AJAX", "HTML", "CSS"],
     current: true,
   },
@@ -13,7 +13,7 @@ const experiences = [
     role: "Web Developer Intern",
     company: "CODSOFT",
     description:
-      "Assisted in building web applications using HTML, CSS, and JavaScript. Worked on backend development with Node.js, Express.js, and MongoDB.",
+      "Built responsive front-end features using HTML, CSS, and JavaScript, converting UI/UX requirements into functional interfaces. Developed backend modules and RESTful API endpoints using Node.js, Express.js, and MongoDB to support core application functionality.",
     technologies: [
       "HTML",
       "CSS",
