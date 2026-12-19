@@ -23,3 +23,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Backend secrets aur uploaded files (GitHub pe nahi jaane chahiye)
+server/.env
+server/node_modules
+server/uploads/*
+!server/uploads/.gitkeep

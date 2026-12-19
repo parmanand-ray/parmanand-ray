@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="teal" data-mode="dark">
   <head>
     <meta charset="UTF-8" />
-
     <link rel="icon" type="image/png" href="/favicon.png" />
 
-    <!-- Responsive -->
+    <!-- Mobile pe sahi size (responsive) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- ⭐ Primary SEO -->
+    <!-- ⭐ SEO: Google search me yahi title/description dikhta hai -->
     <title>Parmanand Ray | Full Stack Web Developer (MERN + PHP)</title>
     <meta
       name="description"
@@ -19,31 +18,53 @@
       content="Parmanand Ray, Full Stack Developer, MERN Stack Developer, React Developer India, Node.js Developer, PHP Developer, JavaScript Developer, MongoDB, Express.js, MySQL, Web Developer Portfolio"
     />
     <meta name="author" content="Parmanand Ray" />
+    <link rel="canonical" href="https://parmanand-ray.vercel.app/" />
 
-    <!-- ⭐ Open Graph (Social Media Preview) -->
-    <meta
-      property="og:title"
-      content="Parmanand Ray | Full Stack Web Developer"
-    />
+    <!-- ⭐ Open Graph: WhatsApp/LinkedIn pe link share karne pe preview card -->
+    <meta property="og:title" content="Parmanand Ray | Full Stack Web Developer" />
     <meta
       property="og:description"
       content="Full Stack Developer skilled in React, Node.js, PHP, MongoDB, MySQL with AI-integrated projects using Gemini API."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/preview.png" />
+    <!-- og:image ka URL poora (absolute) hona chahiye, tabhi social sites image dikhati hain -->
+    <meta property="og:image" content="https://parmanand-ray.vercel.app/preview.png" />
     <meta property="og:url" content="https://parmanand-ray.vercel.app/" />
 
-    <!-- ⭐ Twitter Card -->
+    <!-- ⭐ Twitter/X card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Parmanand Ray | Full Stack Developer" />
     <meta
       name="twitter:description"
       content="Full Stack Developer skilled in MERN, PHP, MySQL, and AI-based web applications."
     />
-    <meta name="twitter:image" content="/preview.png" />
+    <meta name="twitter:image" content="https://parmanand-ray.vercel.app/preview.png" />
 
-    <!-- Theme color -->
-    <meta name="theme-color" content="#000000" />
+    <!-- Mobile browser ke address bar ka rang (theme ke saath JS se badalta hai) -->
+    <meta name="theme-color" content="#0b1114" />
+
+    <!-- Fonts: pehle code me "Inter" aur "Playfair Display" likhe the par load hi nahi hote the -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Saved theme ko React load hone se PEHLE laga do — warna page khulte hi
+         ek pal ke liye galat rang dikhta (flash) hai -->
+    <script>
+      try {
+        var root = document.documentElement;
+        var t = localStorage.getItem("portfolio_theme");
+        var m = localStorage.getItem("portfolio_mode");
+        if (t === "light") { t = "teal"; m = m || "light"; } // purane version ki value
+        // Mode save nahi hai → visitor ke system ki setting
+        if (!m) m = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        if (t) root.setAttribute("data-theme", t);
+        root.setAttribute("data-mode", m);
+      } catch (e) {}
+    </script>
   </head>
 
   <body>

@@ -1,76 +1,305 @@
+/* ============================================================
+   index.css — Poori website ka GLOBAL style + THEME system
+   ============================================================
+   Tailwind v4 me `@theme` ke andar jo `--color-xyz` variable banate hain,
+   uski utility class apne aap ban jaati hai (jaise `bg-primary`, `text-muted-foreground`).
+
+   Theme system ke DO hisse hain (dono <html> tag pe attribute hain):
+     data-mode="dark | light"                  → background/text (din ya raat)
+     data-theme="teal | violet | ocean | sunset" → accent (brand) color
+   Yaani 4 colors × 2 modes = 8 combinations. Neeche ke blocks sirf CSS
+   variables badalte hain — koi component dobara likhna nahi padta.
+   ============================================================ */
+
 @import "tailwindcss";
 
+/* "dark:" classes hamare mode toggle (html[data-mode]) ko follow karein, system setting ko nahi */
+@custom-variant dark (&:where(html[data-mode="dark"], html[data-mode="dark"] *));
+
+/* ---------- Default: Teal + Dark ---------- */
 @theme {
-  --color-background: #0f1418;
-  --color-foreground: #f0f2f5;
-
-  --color-card: #141a1f;
-
-  --color-primary: #20b2a6;
-  --color-primary-foreground: #ffffff;
-
-  --color-secondary: #1f2830;
+  --color-background: #0b1114; /* Page ka main background */
+  --color-foreground: #eef2f4; /* Main text color */
+  --color-card: #111a1f; /* Cards ka background */
+  --color-surface: #16222a; /* Inputs / chhote chips ka background */
+  --color-primary: #20b2a6; /* Brand color — buttons, links, highlights */
+  --color-primary-foreground: #ffffff; /* Primary button ke upar text */
+  --color-secondary: #1b272f;
   --color-secondary-foreground: #20b2a6;
+  --color-muted: #1f2b33;
+  --color-muted-foreground: #9fb0ba; /* Halka (secondary) text */
+  --color-border: #22313a; /* Borders */
+  --color-highlight: #f5a623; /* Doosra accent color (gradient ke liye) */
 
-  --color-muted: #252e37;
-  --color-muted-foreground: #d1d1d1;
+  /* Code editor / terminal ke rang (syntax highlighting) */
+  --color-code-bg: #070b0d;
+  --color-code-fn: #7cc4fa; /* function names */
+  --color-code-num: #c4a7ff; /* numbers, true/false */
 
-  --color-border: #242b32;
+  /* Fonts — index.html me Google Fonts se load hote hain */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
   --radius: 0.75rem;
-
-  --color-heighlight: #f5a623;
-  --color-surface: #1a2329;
 }
 
+/* ============ DARK mode: har accent ka halka tinted background ============ */
+
+/* Violet — purple + pink */
+html[data-theme="violet"] {
+  --color-background: #0c0a16;
+  --color-foreground: #f1effa;
+  --color-card: #14111f;
+  --color-surface: #1c1830;
+  --color-primary: #8b5cf6;
+  --color-secondary: #1d1830;
+  --color-secondary-foreground: #a78bfa;
+  --color-muted: #221d36;
+  --color-muted-foreground: #aaa3c4;
+  --color-border: #2a2442;
+  --color-highlight: #ec4899;
+  --color-code-bg: #08060f;
+}
+
+/* Ocean — blue + cyan */
+html[data-theme="ocean"] {
+  --color-background: #070d1a;
+  --color-foreground: #eaf1ff;
+  --color-card: #0d1528;
+  --color-surface: #131e36;
+  --color-primary: #3b82f6;
+  --color-secondary: #121c33;
+  --color-secondary-foreground: #60a5fa;
+  --color-muted: #18243f;
+  --color-muted-foreground: #98a8c7;
+  --color-border: #1e2b47;
+  --color-highlight: #22d3ee;
+  --color-code-bg: #050912;
+}
+
+/* Sunset — orange + yellow */
+html[data-theme="sunset"] {
+  --color-background: #120c0a;
+  --color-foreground: #fbf1ec;
+  --color-card: #1a1210;
+  --color-surface: #241914;
+  --color-primary: #f97316;
+  --color-secondary: #241814;
+  --color-secondary-foreground: #fb923c;
+  --color-muted: #2b1e18;
+  --color-muted-foreground: #c4aa9c;
+  --color-border: #34241c;
+  --color-highlight: #facc15;
+  --color-code-bg: #0c0806;
+}
+
+/* ============ LIGHT mode: safed background, gehre (dark) accents ============
+   Note: ye blocks upar wale dark blocks ke BAAD hain, isliye light mode me
+   background wagairah yahi values jeetti hain (CSS me baad wala jeetta hai). */
+html[data-mode="light"] {
+  --color-background: #f6f8fa;
+  --color-foreground: #0f1a20;
+  --color-card: #ffffff;
+  --color-surface: #eef2f5;
+  --color-secondary: #e6f4f2;
+  --color-muted: #e8edf1;
+  --color-muted-foreground: #52636e;
+  --color-border: #dbe3e9;
+  /* Teal (default) ke light rang — safed pe padhne layak gehre shade */
+  --color-primary: #0d9488;
+  --color-secondary-foreground: #0d9488;
+  --color-highlight: #d97706;
+  --color-code-bg: #0f1a20; /* Editor light mode me bhi dark hi achha lagta hai */
+}
+/* Light mode me har accent ka gehra version (2 attribute = zyada "specific", isliye jeetega) */
+html[data-mode="light"][data-theme="violet"] {
+  --color-primary: #7c3aed;
+  --color-secondary-foreground: #7c3aed;
+  --color-highlight: #db2777;
+  --color-secondary: #f1ebfe;
+}
+html[data-mode="light"][data-theme="ocean"] {
+  --color-primary: #2563eb;
+  --color-secondary-foreground: #2563eb;
+  --color-highlight: #0891b2;
+  --color-secondary: #e8f0fe;
+}
+html[data-mode="light"][data-theme="sunset"] {
+  --color-primary: #ea580c;
+  --color-secondary-foreground: #ea580c;
+  --color-highlight: #ca8a04;
+  --color-secondary: #fdf0e7;
+}
+
+/* Browser ke apne elements (scrollbar, form controls) bhi mode follow karein */
+html[data-mode="light"] { color-scheme: light; }
+html:not([data-mode="light"]) { color-scheme: dark; }
+
+/* ---------- Dark/Light toggle ka "circle reveal" animation ----------
+   View Transitions API: browser purane aur naye page ki tasveer leta hai;
+   JS (ModeToggle.jsx) naye wale pe failte hue circle ka clip-path chalata hai. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- BASE: HTML tags ki default styling ---------- */
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: smooth; /* Nav link click pe smooth scroll */
+    scroll-padding-top: 90px; /* Fixed navbar ke neeche section chhupe nahi */
   }
-  button {
-    cursor: pointer;
-  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: "Inter", sans-serif;
-    margin: 0;
-    padding: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Theme badalne pe rang smoothly change ho */
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
   }
 
-  .font-serif {
-    font-family: "playfair Display", serif;
+  /* Headings ke liye alag (display) font */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* Text select karne pe brand color */
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  }
+
+  /* Scrollbar ko bhi theme ke rang me */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-muted);
+    border-radius: 999px;
+    border: 2px solid var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
   }
 }
 
+/* ---------- COMPONENTS: baar-baar use hone wale style classes ---------- */
 @layer components {
+  /* Glass effect — halka transparent + blur card */
   .glass {
-    background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
+    background-color: color-mix(in srgb, var(--color-card) 70%, transparent);
     backdrop-filter: blur(16px);
-    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
   }
 
+  /* Thoda zyada solid glass — navbar scroll hone pe */
   .glass-strong {
-    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
-    backdrop-filter: blur(24px);
-    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
-  }
-  .glow-text {
-    text-shadow: 0 0 30px
-      color-mix(in srgb, var(--color-primary) 50%, transparent);
+    background-color: color-mix(in srgb, var(--color-background) 82%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
   }
 
+  /* Gradient text — primary se highlight color tak */
+  .text-gradient {
+    background: linear-gradient(
+      120deg,
+      var(--color-primary) 10%,
+      var(--color-highlight) 90%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Card pe halka glow */
   .glow-border {
     box-shadow:
-      0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent),
-      inset 0 0 20px color-mix(in srgb, var(--color-primary) 5%, transparent);
+      0 0 0 1px color-mix(in srgb, var(--color-primary) 12%, transparent),
+      0 20px 50px -20px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  }
+
+  /* Hover karne pe card upar uthe + border chamke */
+  /* Note: yahan `translate` property use ki hai (transform nahi), kyunki
+     .reveal animation `transform` use karta hai — dono alag rahein to takraav nahi hota */
+  .card-hover {
+    transition:
+      translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  .card-hover:hover {
+    translate: 0 -6px;
+    border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+    box-shadow: 0 25px 60px -25px
+      color-mix(in srgb, var(--color-primary) 45%, transparent);
+  }
+
+  /* Background me halki grid lines (hero ke liye) */
+  .bg-grid {
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--color-border) 55%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-border) 55%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 56px 56px;
+    /* Kinaron pe grid fade ho jaye */
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  /* Form inputs ka common style (contact form + admin panel) */
+  .input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-foreground);
+    outline: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  }
+  .input::placeholder {
+    color: color-mix(in srgb, var(--color-muted-foreground) 70%, transparent);
   }
 }
+
+/* ---------- ANIMATIONS ---------- */
 @layer utilities {
+  /* Page load pe neeche se fade hoke aana */
   @keyframes fadeIn {
     from {
       opacity: 0;
       transform: translateY(20px);
-      filter: blur(10px);
+      filter: blur(8px);
     }
     to {
       opacity: 1;
@@ -78,23 +307,7 @@
       filter: blur(0);
     }
   }
-
-  @keyframes slow-drift {
-    0%,
-    100% {
-      transform: translate(0, 0);
-    }
-    25% {
-      transform: translate(20px, -30px);
-    }
-    50% {
-      transform: translate(-15px, -20px);
-    }
-    75% {
-      transform: translate(30px, 10px);
-    }
-  }
-
+  /* Upar-neeche tairna (floating badges) */
   @keyframes float {
     0%,
     100% {
@@ -104,92 +317,178 @@
       transform: translateY(-10px);
     }
   }
-
+  /* Skills ki patti left me chalti rahe */
   @keyframes marquee {
-    0% {
+    from {
       transform: translateX(0);
     }
-    100% {
+    to {
       transform: translateX(-50%);
+    }
+  }
+  /* Background ke blur blobs dheere ghoomein */
+  @keyframes blob {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(40px, -30px) scale(1.1);
+    }
+    66% {
+      transform: translate(-30px, 25px) scale(0.95);
+    }
+  }
+  /* Typing cursor ka blink */
+  @keyframes blink {
+    50% {
+      opacity: 0;
     }
   }
 
   .animate-fade-in {
-    animation: fadeIn 0.5s ease-out both;
+    animation: fadeIn 0.7s ease-out both;
   }
   .animate-float {
     animation: float 4s ease-in-out infinite;
   }
-
   .animate-marquee {
-    animation: marquee 30s linear infinite;
+    animation: marquee 35s linear infinite;
+  }
+  .animate-blob {
+    animation: blob 18s ease-in-out infinite;
+  }
+  .animate-blink {
+    animation: blink 1s step-end infinite;
   }
 
-  .animate-delay-100 {
-    animation-delay: 100ms;
+  /* Animation delay helper classes */
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  .animate-delay-600 { animation-delay: 600ms; }
+
+  /* ---- Scroll Reveal: element screen pe aate hi dikhe ----
+     <Reveal> component `is-visible` class lagata hai jab element viewport me aata hai. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .animate-delay-200 {
-    animation-delay: 200ms;
-  }
-  .animate-delay-300 {
-    animation-delay: 300ms;
-  }
-  .animate-delay-400 {
-    animation-delay: 400ms;
-  }
-  .animate-delay-500 {
-    animation-delay: 500ms;
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 
-  .animate-delay-600 {
-    animation-delay: 600ms;
-  }
-
-  .animate-delay-700 {
-    animation-delay: 700ms;
-  }
-
-  .animate-delay-800 {
-    animation-delay: 800ms;
-  }
-
+  /* Animated border button: hover pe border ke upar light chalti hai */
   @keyframes animated-border {
-    0% {
+    from {
       stroke-dashoffset: 400;
     }
-    100% {
+    to {
       stroke-dashoffset: -550;
     }
   }
   .group:hover .animated-border-path {
     animation: animated-border 1.5s linear infinite;
   }
+}
 
-  .animated-border:hover {
-    background-color: color-mix(in srgb, #26c4b8 15%, transparent);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 0 20px color-mix(in srgb, #26c4b8 20%, transparent);
+/* Jinhe motion pasand nahi (OS setting) unke liye animations band */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  .timeline-glow {
-    box-shadow:
-      0 0 40px color-mix(in srgb, var(--color-primary) 35%, transparent),
-      0 0 80px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
+
+/* ---------- Swiper (Client Work slider) ki styling ---------- */
 .professional-projects-swiper .swiper-slide {
-  height: auto;
+  height: auto; /* Saare cards ki height barabar */
 }
-
 .professional-projects-pagination .swiper-pagination-bullet {
   width: 8px;
   height: 8px;
-  background: hsl(var(--muted-foreground));
+  background: var(--color-muted-foreground); /* Pehle yahan galat hsl() tha */
   opacity: 0.35;
+  transition: all 0.3s;
 }
-
 .professional-projects-pagination .swiper-pagination-bullet-active {
   width: 28px;
   border-radius: 999px;
-  background: hsl(var(--primary));
+  background: var(--color-primary);
   opacity: 1;
+}
+
+/* ============================================================
+   CODE EDITOR + TERMINAL (Code Playground section)
+   utils/highlight.js code ko chhote "tokens" me todta hai aur har token
+   ko inme se ek class deta hai → har tarah ke code ka alag rang.
+   ============================================================ */
+.code-surface {
+  background: var(--color-code-bg);
+  color: #d7e0e6; /* Editor ka base text (light mode me bhi editor dark rehta hai) */
+  font-family: var(--font-mono);
+}
+.tok-kw { color: var(--color-primary); font-weight: 500; } /* const, function, return */
+.tok-str { color: var(--color-highlight); } /* "strings" */
+.tok-num { color: var(--color-code-num); } /* 42, true, null */
+.tok-fn { color: var(--color-code-fn); } /* hire() */
+.tok-prop { color: #e6edf3; } /* object keys */
+.tok-com { color: #6b7c87; font-style: italic; } /* // comments */
+.tok-punc { color: #8b9aa5; } /* { } ( ) , ; */
+
+/* Light mode me primary gehra hota hai — dark editor pe thoda chamkdaar karo */
+html[data-mode="light"] .code-surface .tok-kw {
+  color: color-mix(in srgb, var(--color-primary) 60%, white);
+}
+html[data-mode="light"] .code-surface .tok-str {
+  color: color-mix(in srgb, var(--color-highlight) 65%, white);
+}
+
+/* Typing cursor (editor) */
+.code-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  margin-bottom: -0.2em;
+  background: var(--color-primary);
+  animation: blink 1s step-end infinite;
+}
+
+/* Terminal ka scroll area — patla scrollbar */
+.terminal-scroll::-webkit-scrollbar { width: 6px; }
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #2a3740;
+  border: none;
+}
+
+/* ---------- Architecture Viewer: layers ke beech chalti "data" line ---------- */
+.flow-line,
+.flow-line-v {
+  background-image: linear-gradient(90deg, var(--color-primary) 40%, transparent 40%);
+  background-size: 12px 100%;
+  animation: flow-x 0.8s linear infinite;
+}
+.flow-line-v {
+  background-image: linear-gradient(180deg, var(--color-primary) 40%, transparent 40%);
+  background-size: 100% 12px;
+  animation-name: flow-y;
+}
+@keyframes flow-x { to { background-position: 12px 0; } }
+@keyframes flow-y { to { background-position: 0 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .flow-line, .flow-line-v { animation: none; }
 }

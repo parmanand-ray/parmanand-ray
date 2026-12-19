@@ -1,101 +1,88 @@
-const experiences = [
-  {
-    period: "July 2025 — Present",
-    role: "Web Developer",
-    company: "Lead Sure Media Pvt. Ltd.",
-    description:
-      "Developed SEO-optimized web applications using PHP, MySQL, JavaScript, and AJAX across multiple client-facing production websites. Engineered backend logic and optimized database queries to improve application performance, reliability, and scalability. Integrated frontend and backend components end-to-end, translating business requirements into functional, production-ready features. Improved organic search visibility by restructuring page hierarchy, metadata, and content architecture for SEO performance.",
-    technologies: ["PHP", "MySQL", "JavaScript", "AJAX", "HTML", "CSS"],
-    current: true,
-  },
-  {
-    period: "July 2024 — Aug 2024",
-    role: "Web Developer Intern",
-    company: "CODSOFT",
-    description:
-      "Built responsive front-end features using HTML, CSS, and JavaScript, converting UI/UX requirements into functional interfaces. Developed backend modules and RESTful API endpoints using Node.js, Express.js, and MongoDB to support core application functionality.",
-    technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-    ],
-    current: false,
-  },
-];
+/**
+ * ============================================================
+ *  Experience.jsx — Kaam ka anubhav, timeline (line + dots) design me
+ * ============================================================
+ *  - Desktop: beech me line, cards baari-baari left aur right
+ *  - Mobile: line left me, saare cards right me
+ *  - `current: true` wali job ka dot "ping" animation karta hai
+ *  - Pehle `border-primary-30` (galat class) aur `aminate-delay` (typo) the — fix
+ * ============================================================
+ */
+import { Briefcase } from "lucide-react";
+import SectionHeader from "@/components/SectionHeader";
+import Reveal from "@/components/Reveal";
+import { usePortfolio } from "@/context/PortfolioContext";
+
 const Experience = () => {
+  const { experiences } = usePortfolio();
+  const list = [...experiences].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
   return (
-    <section id="experience" className="py-10 relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2" />
-      <div className="container mx-auto px-6 relative z-10">
-        {/* section header */}
-        <div className="max-w-3xl mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase">
-            Career Journey
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animate-delay-100 text-secondary-foreground">
-            Experience that{" "}
-            <span className="font-serif italic font-normal text-white">
-              speaks volumes.
-            </span>
-          </h2>
-          <p className="text-muted-foreground animate-fade-in aminate-delay-200">
-            {" "}
-            Building scalable web applications with clean code, responsive
-            interfaces, secure backends, REST APIs, and AI-powered user
-            experiences.
-          </p>
-        </div>
-        {/* timeline */}
-        <div className="relative">
-          <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,116,0.8)]" />
-          {/* Experience items */}
+    <section id="experience" className="relative overflow-hidden py-24 md:py-28">
+      <div className="absolute left-1/4 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl" />
+
+      <div className="container relative z-10 mx-auto px-6">
+        <SectionHeader
+          eyebrow="Career Journey"
+          title="Experience that"
+          highlight="speaks volumes."
+          description="Building scalable web applications with clean code, responsive interfaces, secure backends and REST APIs."
+        />
+
+        <div className="relative mx-auto max-w-5xl">
+          {/* Timeline ki vertical line */}
+          <div className="absolute bottom-0 left-4 top-0 w-px bg-linear-to-b from-primary via-primary/40 to-transparent md:left-1/2" />
+
           <div className="space-y-12">
-            {experiences.map((exp, index) => (
-              <div
-                key={index}
-                className="relative grid md:grid-cols-2 gap-8 animate-fade-in"
-                style={{ animationDelay: `${(index + 1) * 150}ms` }}
-              >
-                {/* timeline dot */}
-                <div className="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1/2 ring-4 ring-background z-10">
-                  {exp.current && (
-                    <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-75" />
-                  )}
-                </div>
-                {/* Content */}
-                <div
-                  className={`pl-8 md:pl-0 ${index % 2 === 0 ? "md:pr-16 md:text-right" : "md:col-start-2 md:pl-16 "}`}
-                >
-                  <div
-                    className={`glass p-6 rounded-2xl border border-primary-30 hover:border-primary/50 transition-all duration-500`}
-                  >
-                    <span className="text-sm text-primary font-medium">
-                      {exp.period}
-                    </span>
-                    <h3 className="text-xl font-semibold mt-2">{exp.role}</h3>
-                    <p className="text-muted-foreground">{exp.company}</p>
-                    <p className="text-sm text-muted-foreground mt-4">
-                      {exp.description}
-                    </p>
-                    <div
-                      className={`flex flex-wrap gap-2 mt-4 ${index % 2 === 0 ? "md:justify-end" : ""}`}
-                    >
-                      {exp.technologies.map((tech, techIdx) => (
-                        <span
-                          key={techIdx}
-                          className="px-3 py-1 bg-surface text-xs rounded-full text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+            {list.map((exp, index) => {
+              const left = index % 2 === 0; // Desktop pe card left side ya right side
+              return (
+                <div key={exp._id || exp.role + exp.company} className="relative grid md:grid-cols-2 md:gap-16">
+                  {/* Timeline dot (icon) */}
+                  <div className="absolute left-4 top-6 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-primary/50 bg-background text-primary md:left-1/2">
+                    {exp.current && (
+                      <span className="absolute inset-0 animate-ping rounded-full bg-primary/40" />
+                    )}
+                    <Briefcase className="relative h-4 w-4" />
                   </div>
+
+                  {/* Card */}
+                  <Reveal
+                    delay={index * 120}
+                    className={`pl-12 md:pl-0 ${left ? "md:pr-4 md:text-right" : "md:col-start-2 md:pl-4"}`}
+                  >
+                    <div className="rounded-3xl glass p-6 md:p-7 card-hover">
+                      {/* Period + "Current" badge */}
+                      <div className={`flex flex-wrap items-center gap-2 ${left ? "md:justify-end" : ""}`}>
+                        <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                          {exp.period}
+                        </span>
+                        {exp.current && (
+                          <span className="rounded-full bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-500">
+                            Current
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-4 text-xl font-semibold">{exp.role}</h3>
+                      <p className="mt-1 font-medium text-primary/90">{exp.company}</p>
+                      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{exp.description}</p>
+
+                      {/* Technologies */}
+                      <div className={`mt-5 flex flex-wrap gap-2 ${left ? "md:justify-end" : ""}`}>
+                        {exp.technologies?.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted-foreground"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </Reveal>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
