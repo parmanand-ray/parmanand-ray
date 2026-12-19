@@ -25,6 +25,7 @@ import ModeToggle from "@/components/ModeToggle";
 import { ToastProvider } from "./components/Toast";
 import { resources } from "./resources";
 import Login from "./pages/Login";
+import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
 import ResourceManager from "./pages/ResourceManager";
 import ProfileEditor from "./pages/ProfileEditor";
@@ -48,6 +49,7 @@ export default function AdminApp() {
   const [auth, setAuth] = useState(() => ({ checking: !!getToken(), email: null }));
   const [page, setPage] = useState(pageFromUrl);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loginNotice, setLoginNotice] = useState(""); // reset ke baad login page pe success message
 
   // Shuru me token check
   useEffect(() => {
@@ -83,9 +85,20 @@ export default function AdminApp() {
     return <div className="flex min-h-screen items-center justify-center text-muted-foreground">Checking session…</div>;
   }
 
-  // Login nahi hai → Login page
+  // Login nahi hai → email wale reset link se aaye ho to ResetPassword, warna Login page
   if (!auth.email) {
-    return <Login onLogin={(email) => setAuth({ checking: false, email })} />;
+    if (page === "reset-password") {
+      return (
+        <ResetPassword
+          onDone={(msg) => {
+            window.history.replaceState(null, "", "/admin"); // token URL se hata do
+            setLoginNotice(msg);
+            setPage("dashboard");
+          }}
+        />
+      );
+    }
+    return <Login notice={loginNotice} onLogin={(email) => setAuth({ checking: false, email })} />;
   }
 
   // Kaunsa page dikhana hai

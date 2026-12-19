@@ -15,6 +15,9 @@ const adminSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     // select: false → normal query me password field aata hi nahi (galti se leak na ho)
     password: { type: String, required: true, minlength: 8, select: false },
+    // Forgot password: token ka sirf HASH save hota hai (DB leak ho to bhi link kaam na aaye)
+    resetTokenHash: { type: String, select: false },
+    resetTokenExpires: { type: Date, select: false },
   },
   { timestamps: true }, // createdAt / updatedAt apne aap
 );
