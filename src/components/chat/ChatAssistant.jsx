@@ -74,6 +74,15 @@ export default function ChatAssistant() {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [messages, open]);
 
+  // Chat khula hai to <html data-chat-open> lagao → CSS "back to top" button chhupa deta hai
+  // (warna wo chat panel ke neeche wale hisse ke upar aa jaata hai)
+  useEffect(() => {
+    const root = document.documentElement;
+    if (open) root.dataset.chatOpen = "";
+    else delete root.dataset.chatOpen;
+    return () => delete root.dataset.chatOpen;
+  }, [open]);
+
   // Khulte hi input pe focus; Esc se band
   useEffect(() => {
     if (!open) return;

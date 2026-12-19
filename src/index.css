@@ -475,6 +475,12 @@ html[data-mode="light"] .code-surface .tok-str {
   border: none;
 }
 
+/* ---------- AI chat khula ho to "back to top" button chhupao (panel se takrata hai) ---------- */
+html[data-chat-open] .back-to-top {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* ---------- Architecture Viewer: layers ke beech chalti "data" line ---------- */
 .flow-line,
 .flow-line-v {
