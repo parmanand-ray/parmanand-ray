@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 
 // Do common fields jo har resource me hain
-const orderField = { name: "order", label: "Order (chhota number pehle)", type: "number", half: true };
+const orderField = { name: "order", label: "Order (lower numbers first)", type: "number", half: true };
 const visibleField = { name: "visible", label: "Website pe dikhao", type: "boolean", default: true, half: true };
 
 export const resources = {
@@ -50,11 +50,11 @@ export const resources = {
       { name: "tags", label: "Tags / Technologies (comma se alag)", type: "tags" },
       { name: "link", label: "Live URL", type: "text", half: true, placeholder: "https://" },
       { name: "github", label: "GitHub URL", type: "text", half: true, placeholder: "https://github.com/..." },
-      { name: "company", label: "Company (client projects ke liye)", type: "text", half: true },
+      { name: "company", label: "Company (for client projects)", type: "text", half: true },
       { name: "duration", label: "Duration", type: "text", half: true, placeholder: "2025 — Present" },
       {
         name: "architecture",
-        label: "Architecture Viewer data (JSON — sirf personal projects ke liye, khali = button nahi dikhega)",
+        label: "Architecture Viewer data (JSON — personal projects only; leave empty to hide the button)",
         type: "json",
         rows: 14,
       },
@@ -74,7 +74,7 @@ export const resources = {
       { name: "role", label: "Role / Designation", type: "text", required: true, half: true },
       { name: "company", label: "Company", type: "text", required: true, half: true },
       { name: "period", label: "Period", type: "text", half: true, placeholder: "July 2025 — Present" },
-      { name: "current", label: "Abhi yahin kaam kar rahe ho?", type: "boolean", half: true },
+      { name: "current", label: "Currently working here?", type: "boolean", half: true },
       { name: "description", label: "Description", type: "textarea", rows: 5 },
       { name: "technologies", label: "Technologies (comma se alag)", type: "tags" },
       orderField,
@@ -175,7 +175,7 @@ export const profileFields = [
   { section: "Hero Section", name: "careerStart", label: "Career start date (experience years)", type: "date", half: true },
   { section: "Hero Section", name: "projectsCompleted", label: "Projects completed", type: "number", half: true },
 
-  { section: "About Section", name: "about", label: "About paragraphs (har paragraph ke beech khali line)", type: "paragraphs", rows: 10 },
+  { section: "About Section", name: "about", label: "About paragraphs (separate paragraphs with a blank line)", type: "paragraphs", rows: 10 },
   { section: "About Section", name: "quote", label: "Quote", type: "textarea", rows: 2 },
   {
     section: "About Section",
@@ -220,7 +220,7 @@ export const profileFields = [
   {
     section: "Appearance",
     name: "defaultTheme",
-    label: "Default accent color (naye visitors ke liye)",
+    label: "Default accent color (for new visitors)",
     type: "select",
     half: true,
     options: ["teal", "violet", "ocean", "sunset"],

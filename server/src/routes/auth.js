@@ -71,11 +71,11 @@ router.get("/me", requireAuth, async (req, res) => {
 router.put("/password", requireAuth, async (req, res) => {
   const { currentPassword, newPassword } = req.body || {};
   if (!newPassword || String(newPassword).length < 8) {
-    return res.status(400).json({ message: "New password kam se kam 8 characters ka hona chahiye" });
+    return res.status(400).json({ message: "New password must be at least 8 characters" });
   }
   const admin = await Admin.findById(req.adminId).select("+password");
   if (!admin || !(await admin.comparePassword(String(currentPassword || "")))) {
-    return res.status(401).json({ message: "Current password galat hai" });
+    return res.status(401).json({ message: "Current password is incorrect" });
   }
   admin.password = String(newPassword); // pre("save") hook ise hash karega
   await admin.save();

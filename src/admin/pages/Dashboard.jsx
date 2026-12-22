@@ -33,7 +33,7 @@ export default function Dashboard({ navigate }) {
     <div className="space-y-8">
       <div>
         <h2 className="text-2xl font-bold">Welcome back 👋</h2>
-        <p className="text-muted-foreground">Yahan se apne portfolio ka saara content manage karo.</p>
+        <p className="text-muted-foreground">Manage all of your portfolio content from here.</p>
       </div>
 
       {/* Stats cards */}
@@ -57,7 +57,7 @@ export default function Dashboard({ navigate }) {
           <button onClick={() => navigate("messages")} className="text-sm text-primary hover:underline">View all</button>
         </div>
         {stats.recentMessages.length === 0 ? (
-          <p className="px-6 py-8 text-center text-sm text-muted-foreground">Abhi tak koi message nahi aaya.</p>
+          <p className="px-6 py-8 text-center text-sm text-muted-foreground">No messages yet.</p>
         ) : (
           <ul className="divide-y divide-border">
             {stats.recentMessages.map((m) => (

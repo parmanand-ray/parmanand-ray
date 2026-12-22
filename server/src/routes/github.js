@@ -194,7 +194,7 @@ async function buildGithubData(username) {
 
 router.get("/", async (req, res) => {
   const username = await resolveUsername();
-  if (!username) return res.status(404).json({ message: "GitHub username set nahi hai (socials me github link daalo)" });
+  if (!username) return res.status(404).json({ message: "GitHub username is not configured (add a GitHub link in socials)" });
 
   const hit = cache.get(username);
   if (hit && Date.now() - hit.at < (hit.data.partial ? PARTIAL_CACHE_MS : CACHE_MS)) {
@@ -204,7 +204,7 @@ router.get("/", async (req, res) => {
 
   if (Date.now() - lastFailAt < FAIL_BACKOFF_MS) {
     if (hit) return res.json(hit.data);
-    return res.status(503).json({ message: "GitHub data abhi nahi mil paya. Thodi der baad try karo." });
+    return res.status(503).json({ message: "Couldn't load GitHub data right now. Please try again later." });
   }
 
   try {
@@ -227,7 +227,7 @@ router.get("/", async (req, res) => {
     console.warn("⚠️  GitHub API error:", err.message);
     lastFailAt = Date.now();
     if (hit) return res.json(hit.data);
-    res.status(502).json({ message: "GitHub data abhi nahi mil paya. Thodi der baad try karo." });
+    res.status(502).json({ message: "Couldn't load GitHub data right now. Please try again later." });
   }
 });
 

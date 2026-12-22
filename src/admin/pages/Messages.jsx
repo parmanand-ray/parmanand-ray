@@ -43,7 +43,7 @@ export default function Messages() {
   };
 
   const remove = async (msg) => {
-    if (!window.confirm("Ye message delete karna hai?")) return;
+    if (!window.confirm("Delete this message?")) return;
     try {
       await api(`/api/messages/${msg._id}`, { method: "DELETE" });
       setMessages((list) => list.filter((m) => m._id !== msg._id));
@@ -58,7 +58,7 @@ export default function Messages() {
   if (!messages.length) {
     return (
       <div className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
-        Abhi tak koi message nahi aaya. Website ke contact form se aaye messages yahan dikhenge.
+        No messages yet. Messages sent through the website's contact form will appear here.
       </div>
     );
   }
@@ -87,7 +87,7 @@ export default function Messages() {
       {/* Detail */}
       <div className="rounded-2xl border border-border bg-card p-6">
         {!selected ? (
-          <p className="py-20 text-center text-muted-foreground">Padhne ke liye left se ek message chuno.</p>
+          <p className="py-20 text-center text-muted-foreground">Select a message on the left to read it.</p>
         ) : (
           <div className="space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3">

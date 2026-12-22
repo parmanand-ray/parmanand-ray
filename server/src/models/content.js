@@ -21,7 +21,7 @@ const opts = { timestamps: true };
 // ---------- Project (personal + professional dono) ----------
 const projectSchema = new mongoose.Schema(
   {
-    title: { type: String, required: [true, "Title zaroori hai"], trim: true, maxlength: 150 },
+    title: { type: String, required: [true, "Title is required"], trim: true, maxlength: 150 },
     description: { type: String, default: "", maxlength: 2000 },
     image: { type: String, default: "" },
     tags: [{ type: String, trim: true }],
@@ -43,8 +43,8 @@ const projectSchema = new mongoose.Schema(
 // ---------- Experience (job/internship) ----------
 const experienceSchema = new mongoose.Schema(
   {
-    role: { type: String, required: [true, "Role zaroori hai"], trim: true },
-    company: { type: String, required: [true, "Company zaroori hai"], trim: true },
+    role: { type: String, required: [true, "Role is required"], trim: true },
+    company: { type: String, required: [true, "Company is required"], trim: true },
     period: { type: String, default: "", trim: true }, // "July 2025 — Present"
     description: { type: String, default: "", maxlength: 3000 },
     technologies: [{ type: String, trim: true }],
@@ -57,7 +57,7 @@ const experienceSchema = new mongoose.Schema(
 // ---------- Education ----------
 const educationSchema = new mongoose.Schema(
   {
-    degree: { type: String, required: [true, "Degree zaroori hai"], trim: true },
+    degree: { type: String, required: [true, "Degree is required"], trim: true },
     institution: { type: String, default: "", trim: true },
     period: { type: String, default: "", trim: true },
     score: { type: String, default: "", trim: true }, // "CGPA: 8.4"
@@ -69,7 +69,7 @@ const educationSchema = new mongoose.Schema(
 // ---------- Certification ----------
 const certificationSchema = new mongoose.Schema(
   {
-    title: { type: String, required: [true, "Title zaroori hai"], trim: true },
+    title: { type: String, required: [true, "Title is required"], trim: true },
     issuer: { type: String, default: "", trim: true },
     year: { type: String, default: "", trim: true },
     note: { type: String, default: "", trim: true },
@@ -82,7 +82,7 @@ const certificationSchema = new mongoose.Schema(
 // ---------- Skill ----------
 const skillSchema = new mongoose.Schema(
   {
-    name: { type: String, required: [true, "Skill ka naam zaroori hai"], trim: true },
+    name: { type: String, required: [true, "Skill name is required"], trim: true },
     category: { type: String, default: "Frontend", trim: true }, // Isi se group hota hai
     ...common,
   },
@@ -92,8 +92,8 @@ const skillSchema = new mongoose.Schema(
 // ---------- Testimonial ----------
 const testimonialSchema = new mongoose.Schema(
   {
-    quote: { type: String, required: [true, "Quote zaroori hai"], maxlength: 1500 },
-    author: { type: String, required: [true, "Author zaroori hai"], trim: true },
+    quote: { type: String, required: [true, "Quote is required"], maxlength: 1500 },
+    author: { type: String, required: [true, "Author is required"], trim: true },
     role: { type: String, default: "", trim: true },
     avatar: { type: String, default: "" },
     ...common,

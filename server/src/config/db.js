@@ -11,7 +11,7 @@ import mongoose from "mongoose";
 export async function connectDB(uri = process.env.MONGODB_URI) {
   if (!uri) {
     // URI hi nahi diya — saaf error, taaki samajh aaye kya karna hai
-    throw new Error("MONGODB_URI .env me set nahi hai. server/.env.example dekho.");
+    throw new Error("MONGODB_URI is not set in .env. See server/.env.example.");
   }
 
   // Connection ke events — terminal me status dikhta rahe

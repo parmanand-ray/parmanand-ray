@@ -31,7 +31,7 @@ export default function Login({ onLogin, notice = "" }) {
       onLogin(res.email);
     } catch (err) {
       // "Failed to fetch" = backend chal hi nahi raha
-      setError(err.message === "Failed to fetch" ? "Server se connect nahi ho paaya. Kya backend chal raha hai?" : err.message);
+      setError(err.message === "Failed to fetch" ? "Couldn't reach the server. Is the backend running?" : err.message);
     } finally {
       setLoading(false);
     }
@@ -50,7 +50,7 @@ export default function Login({ onLogin, notice = "" }) {
             <Lock className="h-6 w-6" />
           </div>
           <h1 className="text-2xl font-bold">Admin Login</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Portfolio ka content manage karne ke liye login karein</p>
+          <p className="mt-1 text-sm text-muted-foreground">Log in to manage your portfolio content</p>
         </div>
 
         <label className="block">
@@ -131,16 +131,16 @@ function ForgotForm({ initialEmail, onBack }) {
       const res = await api("/api/auth/forgot", { method: "POST", body: { email } });
       setSent(res.message);
     } catch (err) {
-      setError(err.message === "Failed to fetch" ? "Server se connect nahi ho paaya." : err.message);
+      setError(err.message === "Failed to fetch" ? "Couldn't reach the server. Please try again." : err.message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <AuthShell icon={Mail} title="Forgot password" subtitle="Admin email daalo — reset link email pe aayega (30 minute tak valid)" onSubmit={submit}>
+    <AuthShell icon={Mail} title="Forgot password" subtitle="Enter the admin email and we'll send a reset link (valid for 30 minutes)" onSubmit={submit}>
       {sent ? (
-        <p className="rounded-lg bg-primary/10 px-3 py-3 text-sm text-primary">{sent} Inbox (aur spam folder) check karo.</p>
+        <p className="rounded-lg bg-primary/10 px-3 py-3 text-sm text-primary">{sent} Check your inbox (and spam folder).</p>
       ) : (
         <>
           <label className="block">

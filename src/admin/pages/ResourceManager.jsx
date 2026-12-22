@@ -79,7 +79,7 @@ export default function ResourceManager({ resource }) {
 
   const remove = async (item) => {
     // Galti se delete na ho — confirm
-    if (!window.confirm(`"${resource.title(item)}" delete karna hai? Ye wapas nahi aayega.`)) return;
+    if (!window.confirm(`Delete "${resource.title(item)}"? This can't be undone.`)) return;
     try {
       await api(`${resource.endpoint}/${item._id}`, { method: "DELETE" });
       setItems((list) => list.filter((it) => it._id !== item._id));
@@ -134,7 +134,7 @@ export default function ResourceManager({ resource }) {
         <p className="text-muted-foreground">Loading…</p>
       ) : visibleItems.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
-          Koi {resource.singular.toLowerCase()} nahi mila.
+          No {resource.singular.toLowerCase()} found.
         </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-border bg-card">

@@ -43,7 +43,7 @@ export default function ProfileEditor() {
     try {
       const saved = await api("/api/profile", { method: "PUT", body: profile });
       setProfile(saved);
-      toast("Profile saved — website pe 1 minute me dikh jaayega");
+      toast("Profile saved — it will show on the website within a minute");
     } catch (err) {
       toast(err.message, "error");
     } finally {

@@ -17,27 +17,27 @@ export default function ResetPassword({ onDone }) {
   const [form, setForm] = useState({ password: "", confirm: "" });
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(token ? "" : "Reset link adhoora hai. Naya link maango.");
+  const [error, setError] = useState(token ? "" : "This reset link is incomplete. Please request a new one.");
 
   const submit = async (e) => {
     e.preventDefault();
     // Server pe bhejne se pehle hi basic check
-    if (form.password.length < 8) return setError("Password kam se kam 8 characters ka hona chahiye");
-    if (form.password !== form.confirm) return setError("Dono password match nahi kar rahe");
+    if (form.password.length < 8) return setError("Password must be at least 8 characters");
+    if (form.password !== form.confirm) return setError("Passwords don't match");
     setLoading(true);
     setError("");
     try {
       const res = await api("/api/auth/reset", { method: "POST", body: { token, password: form.password } });
       onDone(res.message); // login page pe "Password updated" dikhega
     } catch (err) {
-      setError(err.message === "Failed to fetch" ? "Server se connect nahi ho paaya." : err.message);
+      setError(err.message === "Failed to fetch" ? "Couldn't reach the server. Please try again." : err.message);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <AuthShell icon={KeyRound} title="Set a new password" subtitle="Naya password daalo (kam se kam 8 characters)" onSubmit={submit}>
+    <AuthShell icon={KeyRound} title="Set a new password" subtitle="Choose a new password (at least 8 characters)" onSubmit={submit}>
       {["password", "confirm"].map((field) => (
         <label key={field} className="block">
           <span className="mb-1.5 block text-sm font-medium">{field === "password" ? "New password" : "Confirm password"}</span>

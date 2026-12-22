@@ -204,7 +204,7 @@ function JsonInput({ field, value, onChange }) {
       onChange(JSON.parse(t));
       setError("");
     } catch (e) {
-      setError(`Invalid JSON — ye change save nahi hoga (${e.message})`);
+      setError(`Invalid JSON — this change won't be saved (${e.message})`);
     }
   };
   return (

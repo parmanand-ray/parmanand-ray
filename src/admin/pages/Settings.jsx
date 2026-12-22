@@ -22,7 +22,7 @@ export default function Settings({ email }) {
   const changePassword = async (e) => {
     e.preventDefault();
     // Dono naye password same hone chahiye
-    if (form.newPassword !== form.confirm) return toast("New passwords match nahi kar rahe", "error");
+    if (form.newPassword !== form.confirm) return toast("New passwords don't match", "error");
     setSaving(true);
     try {
       await api("/api/auth/password", {
@@ -44,7 +44,7 @@ export default function Settings({ email }) {
       <section className="rounded-2xl border border-border bg-card p-6">
         <h3 className="text-lg font-semibold">Appearance</h3>
         <p className="mb-5 text-sm text-muted-foreground">
-          Yahan se is browser ka mode aur color badlo. Naye visitors ki default ke liye “Profile & Content → Appearance” dekho.
+          Change the mode and accent color for this browser. To set the default for new visitors, go to “Profile & Content → Appearance”.
         </p>
 
         {/* Mode: Dark / Light */}
