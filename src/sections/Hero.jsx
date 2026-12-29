@@ -89,7 +89,7 @@ const Hero = () => {
       <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background" />
 
       {/* ---------- Content ---------- */}
-      <div className="container relative z-10 mx-auto px-6 pt-32 pb-24">
+      <div className="container relative z-10 mx-auto px-6 pt-32 pb-12 md:pb-16">
         <div className="grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
           {/* Left column */}
           <div className="space-y-8">

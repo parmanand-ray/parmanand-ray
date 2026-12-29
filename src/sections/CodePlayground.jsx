@@ -78,7 +78,7 @@ const CodePlayground = () => {
   const files = useMemo(() => buildFiles(data), [data]);
 
   return (
-    <section id="playground" className="relative overflow-hidden py-24 md:py-28">
+    <section id="playground" className="relative overflow-hidden py-12 md:py-16">
       <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
       <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
 

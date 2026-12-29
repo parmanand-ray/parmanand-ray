@@ -49,7 +49,7 @@ const Project = () => {
   const githubUrl = profile.socials.find((s) => s.platform === "github")?.url;
 
   return (
-    <section id="projects" className="relative overflow-hidden py-24 md:py-28">
+    <section id="projects" className="relative overflow-hidden py-12 md:py-16">
       <div className="absolute right-0 top-1/4 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
       <div className="absolute bottom-1/4 left-0 h-72 w-72 rounded-full bg-highlight/5 blur-3xl" />
 
@@ -199,7 +199,7 @@ const Project = () => {
 
         {/* View all → GitHub */}
         {githubUrl && (
-          <Reveal className="mt-14 text-center">
+          <Reveal className="mt-10 text-center">
             <AnimatedBorderButton href={githubUrl} target="_blank" rel="noopener noreferrer">
               View all on GitHub <ArrowUpRight className="h-5 w-5" />
             </AnimatedBorderButton>

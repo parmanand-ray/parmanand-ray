@@ -36,7 +36,7 @@ const Testimonials = () => {
   const current = list[activeIdx % list.length];
 
   return (
-    <section id="testimonials" className="relative overflow-hidden py-24 md:py-28">
+    <section id="testimonials" className="relative overflow-hidden py-12 md:py-16">
       <div className="absolute left-1/2 top-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl" />
 
       <div className="container relative z-10 mx-auto px-6">

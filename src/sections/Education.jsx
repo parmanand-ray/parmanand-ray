@@ -19,7 +19,7 @@ const Education = () => {
   const { education, certifications } = usePortfolio();
 
   return (
-    <section id="education" className="relative overflow-hidden py-24 md:py-28">
+    <section id="education" className="relative overflow-hidden py-12 md:py-16">
       <div className="container relative z-10 mx-auto px-6">
         <SectionHeader
           eyebrow="Education & Certifications"

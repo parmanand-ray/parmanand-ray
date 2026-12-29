@@ -75,7 +75,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="relative overflow-hidden py-24 md:py-28">
+    <section id="contact" className="relative overflow-hidden py-12 md:py-16">
       <div className="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
       <div className="absolute bottom-1/4 right-1/4 h-72 w-72 rounded-full bg-highlight/10 blur-3xl" />
 

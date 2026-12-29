@@ -31,7 +31,7 @@ const ProfessionalProjects = () => {
   if (!professional.length) return null;
 
   return (
-    <section id="professional-projects" className="relative overflow-hidden py-24 md:py-28">
+    <section id="professional-projects" className="relative overflow-hidden py-12 md:py-16">
       <div className="absolute left-0 top-1/4 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
 
       <div className="container relative z-10 mx-auto px-6">

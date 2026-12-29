@@ -25,7 +25,7 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="relative overflow-hidden py-24 md:py-28">
+    <section id="about" className="relative overflow-hidden py-12 md:py-16">
       <div className="container relative z-10 mx-auto px-6">
         <div className="grid items-start gap-14 lg:grid-cols-2">
           {/* ---------- Left column ---------- */}
