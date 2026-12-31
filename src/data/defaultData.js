@@ -27,23 +27,23 @@ export const defaultProfile = {
     "PHP & MySQL Developer",
     "AI Integration Enthusiast",
   ],
-  heroTitle: "Building full-stack web applications with",
-  heroHighlight: "modern solutions.", // Heading ka italic/colored hissa
+  heroTitle: "Full-stack web apps, built from",
+  heroHighlight: "idea to launch.", // Heading ka italic/colored hissa
   heroDescription:
-    "Full Stack Web Developer skilled in the MERN stack — building responsive applications, REST APIs, authentication systems and AI-integrated solutions with modern web technologies.",
+    "I'm a Full Stack Web Developer based in Noida, working with the MERN stack and PHP. I build business websites, real-time apps and AI-powered tools, from the database to the last button.",
   // About section ke paragraphs (har item = ek paragraph)
   about: [
-    "I am Parmanand Ray, a Full Stack Web Developer passionate about building modern, responsive, and scalable web applications. I specialize in JavaScript, React.js, Node.js, Express.js, MongoDB, and PHP, with experience in developing complete web solutions from frontend interfaces to backend APIs.",
-    "I enjoy transforming ideas into functional digital products by writing clean code, designing efficient solutions, and building user-focused applications. I have worked on projects involving authentication systems, REST APIs, AI-powered applications, and database-driven platforms using the MERN stack, MySQL, and the Gemini API.",
-    "Currently, I am focused on sharpening my development skills, exploring new technologies, and creating impactful web experiences. I believe in continuous learning, problem-solving, and delivering solutions that combine performance, simplicity, and great user experience.",
+    "I'm Parmanand Ray, a Full Stack Web Developer who likes taking an idea all the way from a rough sketch to a live product. I work across the whole stack: React.js on the front end, Node.js, Express.js and PHP on the back end, and MongoDB or MySQL for data.",
+    "At Lead Sure Media, I build websites for real businesses, from industrial manufacturers to consumer brands. In my own time, I build products from scratch: Talko, a real-time chat app; ProResume AI, an ATS-friendly resume builder; WanderLust, a room rental platform; and an AI chatbot powered by the Gemini API. Along the way I've worked on authentication, REST APIs, live messaging and AI integration.",
+    "I care about the details people notice, like fast pages and clear interfaces, and the ones they don't, like clean code that's easy to maintain. I'm always learning, and I'm happiest when I'm working on a problem I haven't solved before.",
   ],
   quote:
-    "Building innovative and scalable digital solutions through clean code, modern technologies, and problem-solving.",
+    "Good software feels simple to use, even when the work behind it isn't.",
   email: "parmanand.raay@gmail.com",
   phone: "+91 82949 52890",
   location: "Noida, India",
   resumeUrl: "/parmanand_resume.pdf", // public/ folder wali PDF
-  profileImage: "/profile.png",
+  profileImage: "/profile.webp",
   available: true, // true => "Available for work" badge dikhega
   availabilityText:
     "I'm currently open to new opportunities and exciting projects. Whether you need a full-time engineer or a freelance developer, let's talk!",
@@ -183,12 +183,12 @@ export const defaultProjects = [
     order: 1,
   },
   {
-    title: "ISGE — IT Solutions & Consulting",
-    company: "ISGE",
+    title: "ISGE — India Sports Goods Expo",
+    company: "India Sports Goods Expo",
     description:
-      "Scalable web presence for an IT consulting firm, focused on a modern UX that supports business growth.",
+      "Event website for a B2B sports goods exhibition in Jalandhar, with exhibitor information, photo and video galleries, and online visitor registration.",
     image: "/projects/isge.png",
-    tags: ["React", "Node.js", "Web Development"],
+    tags: ["PHP", "JavaScript", "Bootstrap", "Responsive"],
     duration: "2025 — 2026",
     link: "https://www.isge.in/",
     category: "professional",
@@ -198,7 +198,7 @@ export const defaultProjects = [
     title: "Aquatech Plus",
     company: "Aquatech Plus",
     description:
-      "Professional website for a water-technology company with a product showcase and optimised performance.",
+      "Product website for an industrial chiller and RO system manufacturer, with a product catalogue and enquiry forms.",
     image: "/projects/aquatech.png",
     tags: ["PHP", "MySQL", "Responsive"],
     duration: "2025 — 2026",
@@ -207,10 +207,10 @@ export const defaultProjects = [
     order: 3,
   },
   {
-    title: "Bionics RO",
-    company: "Bionics RO",
+    title: "Bionics Consortium",
+    company: "Bionics Consortium",
     description:
-      "Website for a water-purification brand with product information, pricing and a customer inquiry system.",
+      "Website for a laboratory equipment manufacturer, covering autoclaves, furnaces, incubators and other scientific instruments, with quote request forms.",
     image: "/projects/bionics.png",
     tags: ["PHP", "MySQL", "JavaScript"],
     duration: "2025 — 2026",
@@ -219,22 +219,22 @@ export const defaultProjects = [
     order: 4,
   },
   {
-    title: "Asa Bella",
-    company: "Asa Bella",
+    title: "Asabella",
+    company: "Asabella",
     description:
-      "Modern storefront for a fashion & lifestyle brand with product catalogue and a user-friendly interface.",
+      "Catalogue website for a kids footwear manufacturer, with products organised by category, product search and enquiry forms.",
     image: "/projects/asabella.png",
-    tags: ["E-commerce", "Frontend", "Responsive"],
+    tags: ["PHP", "JavaScript", "Responsive"],
     duration: "2025 — 2026",
     link: "https://www.asabella.com/",
     category: "professional",
     order: 5,
   },
   {
-    title: "IMTronics",
-    company: "IMTronics",
+    title: "IMTronics Technology",
+    company: "IMTronics Technology",
     description:
-      "Electronics company website showcasing products and services, backed by a PHP/MySQL admin.",
+      "Website for an SMT equipment supplier, with a large multi-category product catalogue, search and enquiry forms, backed by a PHP/MySQL admin.",
     image: "/projects/imtronics.png",
     tags: ["PHP", "MySQL", "Backend"],
     duration: "2025 — 2026",
@@ -243,10 +243,10 @@ export const defaultProjects = [
     order: 6,
   },
   {
-    title: "Nelli Care Products",
-    company: "Nelli Care Products",
+    title: "NEL Lifecare",
+    company: "NEL Lifecare",
     description:
-      "Healthcare products website with product information, benefits and distribution network details.",
+      "Website for a personal care manufacturer and exporter, presenting its baby, adult, women's and pet care ranges alongside its own brands.",
     image: "/projects/nelli.png",
     tags: ["PHP", "MySQL", "Web Design"],
     duration: "2025 — 2026",
